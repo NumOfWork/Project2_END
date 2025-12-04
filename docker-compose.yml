@@ -32,14 +32,41 @@ services:
       CSV_BASE_DIR: /data
       PORT: 8000
       RUN_BOOTSTRAP_ETL: "0"
+      LANTA_CHAT_URL: http://lanta:8001/chat
     depends_on:
       db:
         condition: service_healthy
+      lanta:
+        condition: service_started
     ports:
       - "8000:8000"
     volumes:
       - ./backend:/app
       - ./data:/data
+    networks:
+      - ev-network
+
+  lanta:
+    build:
+      context: ./Run_Models
+      dockerfile: Dockerfile
+    container_name: evjourney-lanta
+    restart: always
+    environment:
+      BASE_MODEL_DIR: ${BASE_MODEL_DIR:-/models/mistral-nemo-instruct-2407}
+      ADAPTER_DIR: ${ADAPTER_DIR:-/models/evana-mistral-sft-general-20251113-0626}
+      PORT: 8001
+    ports:
+      - "8001:8001"
+    volumes:
+      - ${MODEL_ROOT:-./models}:/models
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
     networks:
       - ev-network
 

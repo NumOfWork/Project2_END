@@ -8,3 +8,4 @@ fastapi
 uvicorn[standard]
 pandas==2.2.2
 ijson==3.2.3
+requests
