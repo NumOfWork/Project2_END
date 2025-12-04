@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # EVANA-Project
 EV Journey — Northern Thailand (Next.js + FastAPI)
 
@@ -75,9 +76,14 @@ Notes
 - Frontend `/api/*` proxies to backend `NEXT_PUBLIC_BACKEND_URL`.
 - Map uses Leaflet with dynamic import to avoid SSR issues.
 
+# Project2_END
+
 Definition of Done (tracking)
 - Search shows Agent cards and timeline (stub data OK initially)
 - Chargers/Attractions/Food/Cafes/Hotels index → province → detail routes scaffolded
 - Google Maps links work for single point and multi-point
 - Lighthouse Perf/Accessibility ≥ 85 (target after polishing)
 - README includes dev+prod + ETL steps
+=======
+# Project2_END
+>>>>>>> 0b45ce30974b8c5b93132fd21b24cccbe927e67e
